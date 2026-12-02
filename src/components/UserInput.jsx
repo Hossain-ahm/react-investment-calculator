@@ -1,10 +1,6 @@
 import React from 'react';
-
-const CURRENCY_OPTIONS = { 'USD': '$', 'EUR': '€', 'GBP': '£', 'JPY': '¥', 'AUD': 'A$', 'CAD': 'C$', 'CHF': 'CHF', 'CNY': '¥', 'SEK': 'kr', 'NZD': 'NZ$' };
-
-const isValid = (value) => {
-  return !isNaN(value) && value > 0;
-}
+import CURRENCY_OPTIONS from '../util/currency';
+import isValid from '../util/validation';
 
 const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChange }) => {
 

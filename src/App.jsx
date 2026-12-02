@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import UserInput from './components/UserInput';
+import Output from './components/Output';
 
 const INITIAL_INPUT = {
   initialInvestment: 10000,
@@ -36,6 +37,7 @@ function App() {
         onReset={handleReset}
         onCurrencyChange={setCurrency}
       />
+      <Output userInput={userInput} currency={currency} />
     </div>
   );
 }

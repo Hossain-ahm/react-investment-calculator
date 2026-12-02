@@ -37,6 +37,15 @@ body {
   background-color: #f0f0f0;
 }
 
+#result {
+  padding: 1rem;
+  max-width: 30rem;
+  margin: 2rem auto;
+  overflow-x: auto;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
 .input-group {
   display: flex;
   flex-direction: column;
@@ -47,14 +56,6 @@ body {
 
 .input-group label {
   font-weight: bold;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 1rem;
 }
 
 .input-group input, .input-group select {
@@ -72,7 +73,7 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 2rem;
+  background-color: #fff;
 }
 
 th,
@@ -80,6 +81,10 @@ td {
   border: 1px solid #ddd;
   padding: 8px;
   text-align: right;
+}
+
+td:first-child {
+  text-align: center;
 }
 
 th {
