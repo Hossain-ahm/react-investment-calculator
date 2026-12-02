@@ -71,10 +71,29 @@ body {
   margin: 0.25rem 0 0 0;
 }
 
+.table-wrapper {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
   background-color: #fff;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+tfoot th,
+tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background-color: #f2f2f2;
 }
 
 th,
@@ -84,6 +103,7 @@ td {
   text-align: right;
 }
 
+th:first-child,
 td:first-child {
   text-align: center;
 }
@@ -125,6 +145,29 @@ button {
 
 button:hover {
   background-color: #969696;
+  color: #fff;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.view-toggle button {
+  width: 100px;
+  background-color: #d6d6d6;
+  color: #222;
+}
+
+.view-toggle button:hover {
+  background-color: #c4c4c4;
+  color: #111;
+}
+
+.view-toggle button.active,
+.view-toggle button.active:hover {
+  background-color: #4a4a4a;
   color: #fff;
 }
 
