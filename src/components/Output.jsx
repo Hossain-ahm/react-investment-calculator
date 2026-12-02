@@ -11,6 +11,7 @@ const Output = ({ userInput, currency }) => {
             <p className="error">Please enter valid input values.</p>
         </section>
     }
+    const maxIntrest = Math.max(...resultData.map(yearData => yearData.interest));
     return (
         isInputValid(userInput) && <section id="result">
             <table>
@@ -25,7 +26,7 @@ const Output = ({ userInput, currency }) => {
                 </thead>
                 <tbody>
                     {resultData.map((yearData, index) => (
-                        <tr key={yearData.year}>
+                        <tr key={yearData.year} className={yearData.interest === maxIntrest ? 'highlight' : ''}>
                             <td>{yearData.year}</td>
                             <td>{formatCurrency(yearData.investmentValue, currency)}</td>
                             <td>{formatCurrency(yearData.interest, currency)}</td>
@@ -35,6 +36,7 @@ const Output = ({ userInput, currency }) => {
                     ))}
                 </tbody>
             </table>
+            <p className="highlight-note">Highlighted: highest interest earned</p>
         </section>
     );
 };
