@@ -8,4 +8,14 @@ export const formatCurrency = (value, currency) => {
     return formatter.format(value);
 };
 
+export const compactFormatCurrency = (value, currency) => {
+    const formatter = new Intl.NumberFormat('en-GB', {
+        style: 'currency',
+        currency: currency,
+        notation: 'compact',
+        compactDisplay: 'short'
+    });
+    return formatter.format(value);
+}
+
 export default CURRENCY_OPTIONS;

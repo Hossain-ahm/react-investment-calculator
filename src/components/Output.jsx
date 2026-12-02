@@ -2,6 +2,7 @@ import React from 'react'
 import { calculateInvestmentResults } from '../util/investments';
 import { formatCurrency } from '../util/currency';
 import { isInputValid } from '../util/validation';
+import GrowthChart from './GrowthChart';
 
 const Output = ({ userInput, currency }) => {
     // Component logic will go here
@@ -37,6 +38,8 @@ const Output = ({ userInput, currency }) => {
                 </tbody>
             </table>
             <p className="highlight-note">Highlighted: highest interest earned</p>
+
+            <GrowthChart data={resultData} currency={currency} formatter={(value) => formatCurrency(value, currency)} />
         </section>
     );
 };
