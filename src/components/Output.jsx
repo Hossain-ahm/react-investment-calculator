@@ -5,16 +5,18 @@ import { isInputValid } from '../util/validation';
 import GrowthChart from './GrowthChart';
 
 const Output = ({ userInput, currency }) => {
-    // Component logic will go here
-    const resultData = calculateInvestmentResults(userInput);
     if (!isInputValid(userInput)) {
         return <section id="result">
             <p className="error">Please enter valid input values.</p>
         </section>
     }
-    const maxIntrest = Math.max(...resultData.map(yearData => yearData.interest));
+    const resultData = calculateInvestmentResults(userInput);
+    const maxInterest = Math.max(...resultData.map(yearData => yearData.interest));
+
+    const finalYear = resultData[resultData.length - 1];
     return (
-        isInputValid(userInput) && <section id="result">
+
+        <section id="result">
             <table>
                 <thead>
                     <tr>
@@ -26,9 +28,9 @@ const Output = ({ userInput, currency }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {resultData.map((yearData, index) => (
-                        <tr key={yearData.year} className={yearData.interest === maxIntrest ? 'highlight' : ''}>
-                            <td>{yearData.year}</td>
+                    {resultData.map((yearData) => (
+                        <tr key={yearData.period} className={yearData.interest === maxInterest ? 'highlight' : ''}>
+                            <td>{yearData.period}</td>
                             <td>{formatCurrency(yearData.investmentValue, currency)}</td>
                             <td>{formatCurrency(yearData.interest, currency)}</td>
                             <td>{formatCurrency(yearData.totalInterest, currency)}</td>
@@ -36,10 +38,19 @@ const Output = ({ userInput, currency }) => {
                         </tr>
                     ))}
                 </tbody>
+                <tfoot>
+                    <tr>
+                        <th>Total</th>
+                        <td>{formatCurrency(finalYear.investmentValue, currency)}</td>
+                        <td></td>
+                        <td>{formatCurrency(finalYear.totalInterest, currency)}</td>
+                        <td>{formatCurrency(finalYear.investedCapital, currency)}</td>
+                    </tr>
+                </tfoot>
             </table>
             <p className="highlight-note">Highlighted: highest interest earned</p>
 
-            <GrowthChart data={resultData} currency={currency} formatter={(value) => formatCurrency(value, currency)} />
+            <GrowthChart data={resultData} currency={currency} />
         </section>
     );
 };

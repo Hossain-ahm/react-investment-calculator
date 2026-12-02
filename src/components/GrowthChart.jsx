@@ -17,7 +17,7 @@ function GrowthChart({ data,currency }) {
 		<ResponsiveContainer width="100%" height={300}>
 			<LineChart data={data} margin={{ right: 20, bottom: 20 }}>
 				<CartesianGrid strokeDasharray="3 3" />
-				<XAxis dataKey="year" label={{ value: 'Year', position: 'insideBottom', offset: -5 }} />
+				<XAxis dataKey="period" label={{ value: 'Year', position: 'insideBottom', offset: -5 }} />
 				<YAxis width={80} tickFormatter={(value) => compactFormatCurrency(value, currency)} />
 				<Tooltip formatter={(value) => formatCurrency(value, currency)} />
 				<Legend />

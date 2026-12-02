@@ -17,6 +17,7 @@ export function calculateInvestmentResults(
         investedCap += annualInvestment;
         investmentValue += interestEarnedInYear + annualInvestment;
         annualData.push({
+            period: i + 1,
             year: i+1,
             interest: interestEarnedInYear,
             investmentValue: investmentValue,
