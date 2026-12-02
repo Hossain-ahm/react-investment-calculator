@@ -1,33 +1,35 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body{
+body {
   background-color: #bebebe;
 }
 
 #header {
-    text-align: center;
-    margin: 2rem auto;
-  }
-  
-  #header img {
-    width: 4rem;
-    height: 4rem;
-    object-fit: contain;
-    background-color: transparent;
-  }
-  
-  #header h1 {
-    font-size: 1.25rem;
-  }
+  text-align: center;
+  margin: 2rem auto;
+}
 
-  #header p {
-    font-size: 0.875rem;
-    color: #1a1a1a;
-  }
+#header img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  background-color: transparent;
+}
 
-    #user-input {
+#header h1 {
+  font-size: 1.25rem;
+}
+
+#header p {
+  font-size: 0.875rem;
+  color: #1a1a1a;
+}
+
+#user-input {
   padding: 1rem;
   max-width: 30rem;
   margin: 2rem auto;
@@ -55,13 +57,19 @@ body{
   font-size: 1rem;
 }
 
+.error {
+  color: #b00020;
+  font-size: 0.875rem;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 2rem;
 }
 
-th, td {
+th,
+td {
   border: 1px solid #ddd;
   padding: 8px;
   text-align: right;
@@ -76,12 +84,12 @@ tr:nth-child(even) {
   background-color: #f9f9f9;
 }
 
-.center{
+.center {
   display: block;
-  margin:10px auto;
+  margin: 10px auto;
 }
 
-button{
+button {
   height: 30px;
   width: 200px;
   background-color: #7c7c7c;
@@ -92,12 +100,12 @@ button{
   font-weight: bold;
 }
 
-button:hover{
+button:hover {
   background-color: #969696;
-  color:#fff;
+  color: #fff;
 }
 
-button:active{
+button:active {
   transform: translate(3px);
 }
 
@@ -105,12 +113,12 @@ button:active{
   #header {
     margin: 3rem auto;
   }
-  
+
   #header img {
     width: 6rem;
     height: 6rem;
   }
-  
+
   #header h1 {
     font-size: 2rem;
   }
@@ -118,12 +126,18 @@ button:active{
   #header p {
     font-size: 1rem;
   }
+
   .input-group {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
   }
 
   .input-group input {
     width: 10rem;
+  }
+
+  .error {
+    flex-basis: 100%;
   }
 }

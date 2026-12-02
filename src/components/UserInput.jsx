@@ -8,6 +8,10 @@ const INITIAL_INPUT = {
   duration: 10
 };
 
+const isValid = (value) => {
+  return !isNaN(value) && value > 0;
+}
+
 const UserInput = () => {
 
   const [userInput, setUserInput] = useState(INITIAL_INPUT);
@@ -23,6 +27,8 @@ const UserInput = () => {
     setUserInput(INITIAL_INPUT);
   };
 
+
+
   return (
     <section id="user-input">
       <form>
@@ -34,6 +40,7 @@ const UserInput = () => {
             value={userInput.initialInvestment}
             onChange={(e) => handleChange('initialInvestment', e.target.value)}
           />
+          {!isValid(userInput.initialInvestment) && <p className="error">Initial Investment must be greater than zero.</p>}
         </div>
         <div className="input-group">
           <label htmlFor="annualInvestment">Annual Investment ($)</label>
@@ -43,6 +50,7 @@ const UserInput = () => {
             value={userInput.annualInvestment}
             onChange={(e) => handleChange('annualInvestment', e.target.value)}
           />
+          {!isValid(userInput.annualInvestment) && <p className="error">Annual Investment must be greater than zero.</p>}
         </div>
         <div className="input-group">
           <label htmlFor="expectedReturn">Expected Return (%)</label>
@@ -52,6 +60,7 @@ const UserInput = () => {
             value={userInput.expectedReturn}
             onChange={(e) => handleChange('expectedReturn', e.target.value)}
           />
+          {!isValid(userInput.expectedReturn) && <p className="error">Expected Return must be greater than zero.</p>}
         </div>
         <div className="input-group">
           <label htmlFor="duration">Duration (years)</label>
@@ -61,8 +70,8 @@ const UserInput = () => {
             value={userInput.duration}
             onChange={(e) => handleChange('duration', e.target.value)}
           />
+          {(!isValid(userInput.duration) || !Number.isInteger(userInput.duration)) && <p className="error">Duration must be a whole number of at least 1 year.</p>}
         </div>
-
         <button className="center" type="button" onClick={handleReset}>Reset</button>
       </form>
     </section>
