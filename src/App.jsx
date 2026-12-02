@@ -1,12 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import UserInput from './components/UserInput';
 
+const INITIAL_INPUT = {
+  initialInvestment: 10000,
+  annualInvestment: 1200,
+  expectedReturn: 6,
+  duration: 10
+};
+
 function App() {
+
+
+  const [userInput, setUserInput] = useState(INITIAL_INPUT);
+
+  const [currency, setCurrency] = useState('USD');
+
+  const handleChange = (inputIdentifier, newValue) => {
+    setUserInput((prevUserInput) => ({
+      ...prevUserInput,
+      [inputIdentifier]: +newValue
+    }));
+  };
+
+  const handleReset = () => {
+    setUserInput(INITIAL_INPUT);
+  };
   return (
     <div>
-      <Header subtitle="Plan your savings growth year by year"/>
-      <UserInput />
+      <Header subtitle="Plan your savings growth year by year" />
+      <UserInput
+        userInput={userInput}
+        currency={currency}
+        onInputChange={handleChange}
+        onReset={handleReset}
+        onCurrencyChange={setCurrency}
+      />
     </div>
   );
 }

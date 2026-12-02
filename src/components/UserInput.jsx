@@ -1,11 +1,4 @@
-import React, { useState } from 'react';
-
-const INITIAL_INPUT = {
-  initialInvestment: 10000,
-  annualInvestment: 1200,
-  expectedReturn: 6,
-  duration: 10
-};
+import React from 'react';
 
 const CURRENCY_OPTIONS = { 'USD': '$', 'EUR': '€', 'GBP': '£', 'JPY': '¥', 'AUD': 'A$', 'CAD': 'C$', 'CHF': 'CHF', 'CNY': '¥', 'SEK': 'kr', 'NZD': 'NZ$' };
 
@@ -13,22 +6,7 @@ const isValid = (value) => {
   return !isNaN(value) && value > 0;
 }
 
-const UserInput = () => {
-
-  const [userInput, setUserInput] = useState(INITIAL_INPUT);
-
-  const [currency, setCurrency] = useState('USD');
-
-  const handleChange = (inputIdentifier, newValue) => {
-    setUserInput((prevUserInput) => ({
-      ...prevUserInput,
-      [inputIdentifier]: +newValue
-    }));
-  };
-
-  const handleReset = () => {
-    setUserInput(INITIAL_INPUT);
-  };
+const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChange }) => {
 
   return (
     <section id="user-input">
@@ -38,7 +16,7 @@ const UserInput = () => {
           <select
             id="currency"
             value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
+            onChange={(e) => onCurrencyChange(e.target.value)}
           >
             {Object.keys(CURRENCY_OPTIONS).map((key) => (
               <option key={key} value={key}>
@@ -53,7 +31,7 @@ const UserInput = () => {
             type="number"
             id="initialInvestment"
             value={userInput.initialInvestment}
-            onChange={(e) => handleChange('initialInvestment', e.target.value)}
+            onChange={(e) => onInputChange('initialInvestment', e.target.value)}
           />
           {!isValid(userInput.initialInvestment) && <p className="error">Initial Investment must be greater than zero.</p>}
         </div>
@@ -63,7 +41,7 @@ const UserInput = () => {
             type="number"
             id="annualInvestment"
             value={userInput.annualInvestment}
-            onChange={(e) => handleChange('annualInvestment', e.target.value)}
+            onChange={(e) => onInputChange('annualInvestment', e.target.value)}
           />
           {!isValid(userInput.annualInvestment) && <p className="error">Annual Investment must be greater than zero.</p>}
         </div>
@@ -73,7 +51,7 @@ const UserInput = () => {
             type="number"
             id="expectedReturn"
             value={userInput.expectedReturn}
-            onChange={(e) => handleChange('expectedReturn', e.target.value)}
+            onChange={(e) => onInputChange('expectedReturn', e.target.value)}
           />
           {!isValid(userInput.expectedReturn) && <p className="error">Expected Return must be greater than zero.</p>}
         </div>
@@ -83,11 +61,11 @@ const UserInput = () => {
             type="number"
             id="duration"
             value={userInput.duration}
-            onChange={(e) => handleChange('duration', e.target.value)}
+            onChange={(e) => onInputChange('duration', e.target.value)}
           />
           {(!isValid(userInput.duration) || !Number.isInteger(userInput.duration)) && <p className="error">Duration must be a whole number of at least 1 year.</p>}
         </div>
-        <button className="center" type="button" onClick={handleReset}>Reset</button>
+        <button className="center" type="button" onClick={onReset}>Reset</button>
       </form>
     </section>
   )
