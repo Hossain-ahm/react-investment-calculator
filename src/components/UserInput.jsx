@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 
-
 const INITIAL_INPUT = {
   initialInvestment: 10000,
   annualInvestment: 1200,
   expectedReturn: 6,
   duration: 10
 };
+
+const CURRENCY_OPTIONS = { 'USD': '$', 'EUR': '€', 'GBP': '£', 'JPY': '¥', 'AUD': 'A$', 'CAD': 'C$', 'CHF': 'CHF', 'CNY': '¥', 'SEK': 'kr', 'NZD': 'NZ$' };
 
 const isValid = (value) => {
   return !isNaN(value) && value > 0;
@@ -15,6 +16,8 @@ const isValid = (value) => {
 const UserInput = () => {
 
   const [userInput, setUserInput] = useState(INITIAL_INPUT);
+
+  const [currency, setCurrency] = useState('USD');
 
   const handleChange = (inputIdentifier, newValue) => {
     setUserInput((prevUserInput) => ({
@@ -27,13 +30,25 @@ const UserInput = () => {
     setUserInput(INITIAL_INPUT);
   };
 
-
-
   return (
     <section id="user-input">
       <form>
         <div className="input-group">
-          <label htmlFor="initialInvestment">Initial Investment ($)</label>
+          <label htmlFor="currency">Currency</label>
+          <select
+            id="currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+          >
+            {Object.keys(CURRENCY_OPTIONS).map((key) => (
+              <option key={key} value={key}>
+                {CURRENCY_OPTIONS[key]} ({key})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="input-group">
+          <label htmlFor="initialInvestment">Initial Investment ({CURRENCY_OPTIONS[currency]})</label>
           <input
             type="number"
             id="initialInvestment"
@@ -43,7 +58,7 @@ const UserInput = () => {
           {!isValid(userInput.initialInvestment) && <p className="error">Initial Investment must be greater than zero.</p>}
         </div>
         <div className="input-group">
-          <label htmlFor="annualInvestment">Annual Investment ($)</label>
+          <label htmlFor="annualInvestment">Annual Investment ({CURRENCY_OPTIONS[currency]})</label>
           <input
             type="number"
             id="annualInvestment"
