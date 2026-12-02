@@ -1,12 +1,18 @@
 import React from 'react'
 import { calculateInvestmentResults } from '../util/investments';
 import { formatCurrency } from '../util/currency';
+import { isInputValid } from '../util/validation';
 
 const Output = ({ userInput, currency }) => {
     // Component logic will go here
     const resultData = calculateInvestmentResults(userInput);
+    if (!isInputValid(userInput)) {
+        return <section id="result">
+            <p className="error">Please enter valid input values.</p>
+        </section>
+    }
     return (
-        <section id="result">
+        isInputValid(userInput) && <section id="result">
             <table>
                 <thead>
                     <tr>
