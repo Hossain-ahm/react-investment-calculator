@@ -1,5 +1,5 @@
 import React from 'react'
-import { calculateInvestmentResults } from '../util/investments';
+import { calculateMonthlyResults } from '../util/investments';
 import { formatCurrency } from '../util/currency';
 import { isInputValid } from '../util/validation';
 import GrowthChart from './GrowthChart';
@@ -10,8 +10,8 @@ const Output = ({ userInput, currency }) => {
             <p className="error">Please enter valid input values.</p>
         </section>
     }
-    const resultData = calculateInvestmentResults(userInput);
-    const maxInterest = Math.max(...resultData.map(yearData => yearData.interest));
+    const resultData = calculateMonthlyResults(userInput);
+    const maxInterest = Math.max(...resultData.map(monthData => monthData.interest));
 
     const finalYear = resultData[resultData.length - 1];
     return (
