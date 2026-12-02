@@ -7,6 +7,12 @@ const UserInput = () => {
   expectedReturn: 6,
   duration: 10
 });
+const handleChange = (inputIdentifier, newValue) => {
+setUserInput((prevUserInput) => ({
+  ...prevUserInput,
+  [inputIdentifier]: +newValue
+}));
+};
 
   return(
     <section id="user-input">
