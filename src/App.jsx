@@ -18,9 +18,14 @@ function App() {
   const [currency, setCurrency] = useState('USD');
 
   const handleChange = (inputIdentifier, newValue) => {
+    const value = +newValue;
+    if (value < 0) {
+      return;
+    }
+
     setUserInput((prevUserInput) => ({
       ...prevUserInput,
-      [inputIdentifier]: +newValue
+      [inputIdentifier]: value
     }));
   };
 

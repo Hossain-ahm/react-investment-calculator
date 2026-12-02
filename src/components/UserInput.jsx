@@ -26,6 +26,7 @@ const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChan
           <input
             type="number"
             id="initialInvestment"
+            min="0"
             value={userInput.initialInvestment}
             onChange={(e) => onInputChange('initialInvestment', e.target.value)}
           />
@@ -36,6 +37,7 @@ const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChan
           <input
             type="number"
             id="annualInvestment"
+            min="0"
             value={userInput.annualInvestment}
             onChange={(e) => onInputChange('annualInvestment', e.target.value)}
           />
@@ -46,6 +48,7 @@ const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChan
           <input
             type="number"
             id="expectedReturn"
+            min="0"
             value={userInput.expectedReturn}
             onChange={(e) => onInputChange('expectedReturn', e.target.value)}
           />
@@ -56,6 +59,7 @@ const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChan
           <input
             type="number"
             id="duration"
+            min="1"
             value={userInput.duration}
             onChange={(e) => onInputChange('duration', e.target.value)}
           />
