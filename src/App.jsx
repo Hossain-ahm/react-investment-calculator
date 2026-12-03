@@ -17,6 +17,16 @@ function App() {
 
   const [currency, setCurrency] = useState('USD');
 
+  const [savedScenario, setSavedScenario] = useState(null);
+
+  const handleSaveScenario = () => {
+    setSavedScenario({ ...userInput });
+  };
+
+  const handleClearScenario = () => {
+    setSavedScenario(null);
+  };
+
   const handleChange = (inputIdentifier, newValue) => {
     const value = +newValue;
     if (value < 0) {
@@ -41,6 +51,8 @@ function App() {
         onInputChange={handleChange}
         onReset={handleReset}
         onCurrencyChange={setCurrency}
+        onSaveScenario={handleSaveScenario}
+        hasSavedScenario={savedScenario !== null}
       />
       <Output userInput={userInput} currency={currency} />
     </div>

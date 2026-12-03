@@ -143,8 +143,10 @@ tr.highlight {
   margin-bottom: 1rem;
 }
 
-.center {
-  display: block;
+.scenario-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
   margin: 10px auto;
 }
 
@@ -164,6 +166,12 @@ button {
 button:hover {
   background-color: #969696;
   color: #fff;
+}
+
+button:disabled {
+  background-color: #b0b0b0;
+  color: #666;
+  cursor: not-allowed;
 }
 
 .view-toggle {

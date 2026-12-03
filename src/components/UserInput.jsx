@@ -1,8 +1,16 @@
 import React from 'react';
 import CURRENCY_OPTIONS from '../util/currency';
-import isValid from '../util/validation';
+import isValid, { isInputValid } from '../util/validation';
 
-const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChange }) => {
+const UserInput = ({
+  userInput,
+  currency,
+  onInputChange,
+  onReset,
+  onCurrencyChange,
+  onSaveScenario,
+  hasSavedScenario
+}) => {
 
   return (
     <section id="user-input">
@@ -65,7 +73,16 @@ const UserInput = ({ userInput, currency, onInputChange, onReset, onCurrencyChan
           />
           {(!isValid(userInput.duration) || !Number.isInteger(userInput.duration)) && <p className="error">Duration must be a whole number of at least 1 year.</p>}
         </div>
-        <button className="center" type="button" onClick={onReset}>Reset</button>
+        <div className="scenario-actions">
+          <button type="button" onClick={onReset}>Reset</button>
+          <button
+            type="button"
+            onClick={onSaveScenario}
+            disabled={!isInputValid(userInput)}
+          >
+            {hasSavedScenario ? 'Update saved scenario' : 'Save for comparison'}
+          </button>
+        </div>
       </form>
     </section>
   )
