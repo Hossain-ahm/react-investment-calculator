@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { calculateInvestmentResults, calculateMonthlyResults } from '../util/investments';
 import { formatCurrency } from '../util/currency';
 import { isInputValid } from '../util/validation';
+import { generatepdf } from '../util/generatereport';
 import GrowthChart from './GrowthChart';
 
 const Output = ({ userInput, currency }) => {
@@ -75,6 +76,9 @@ const Output = ({ userInput, currency }) => {
             <p className="highlight-note">Highlighted: highest interest earned</p>
 
             <GrowthChart data={resultData} currency={currency} view={view} />
+            <button onClick={() => generatepdf({ ...userInput, results: resultData, currency, view })}>
+                Generate PDF Report
+            </button>
         </section>
     );
 };
