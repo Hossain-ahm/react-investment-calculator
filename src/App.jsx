@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import UserInput from './components/UserInput';
+import ScenarioComparison from './components/ScenarioComparison';
 import Output from './components/Output';
 
 const INITIAL_INPUT = {
@@ -53,6 +54,12 @@ function App() {
         onCurrencyChange={setCurrency}
         onSaveScenario={handleSaveScenario}
         hasSavedScenario={savedScenario !== null}
+      />
+      <ScenarioComparison
+        saved={savedScenario}
+        current={userInput}
+        currency={currency}
+        onClear={handleClearScenario}
       />
       <Output userInput={userInput} currency={currency} />
     </div>

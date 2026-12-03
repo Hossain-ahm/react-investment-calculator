@@ -39,12 +39,6 @@ const Output = ({ userInput, currency }) => {
     return (
 
         <section id="result" className={isLoading ? 'loading' : ''}>
-            <p
-                className={`calculating${isLoading ? ' visible' : ''}`}
-                role="status"
-            >
-                Calculating…
-            </p>
             <div className="view-toggle">
                 <button
                     type="button"
@@ -62,6 +56,12 @@ const Output = ({ userInput, currency }) => {
                 >
                     Monthly
                 </button>
+                <p
+                    className={`calculating${isLoading ? ' visible' : ''}`}
+                    role="status"
+                >
+                    Calculating…
+                </p>
             </div>
             <div className="table-wrapper">
                 <table>

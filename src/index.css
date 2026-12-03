@@ -37,14 +37,38 @@ body {
   background-color: #f0f0f0;
 }
 
-#result {
+#result,
+#comparison {
   padding: 1rem;
   max-width: 30rem;
   margin: 2rem auto;
-  overflow-x: auto;
   border-radius: 4px;
   background-color: #f0f0f0;
   transition: opacity 150ms ease;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.outcomes-scroll {
+  margin-top: 1.5rem;
+}
+
+.clear-comparison {
+  margin-top: 1rem;
+}
+
+.positive {
+  color: #167a35;
+}
+
+.negative {
+  color: #b00020;
+}
+
+.neutral {
+  color: #333;
 }
 
 #result.loading {
@@ -52,7 +76,8 @@ body {
 }
 
 .calculating {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0 auto;
+  align-self: center;
   font-size: 0.875rem;
   font-weight: bold;
   visibility: hidden;
@@ -89,6 +114,7 @@ body {
 
 .table-wrapper {
   max-height: 400px;
+  overflow-x: auto;
   overflow-y: auto;
 }
 
@@ -145,6 +171,7 @@ tr.highlight {
 
 .scenario-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
   margin: 10px auto;
@@ -197,6 +224,10 @@ button:disabled {
   color: #fff;
 }
 
+.view-toggle .calculating {
+  flex-shrink: 0;
+}
+
 button:active {
   transform: translate(3px);
 }
@@ -219,7 +250,8 @@ button:active {
     font-size: 1rem;
   }
 
-  #result {
+  #result,
+  #comparison {
     max-width: 50rem;
   }
   .input-group {
