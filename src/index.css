@@ -44,6 +44,22 @@ body {
   overflow-x: auto;
   border-radius: 4px;
   background-color: #f0f0f0;
+  transition: opacity 150ms ease;
+}
+
+#result.loading {
+  opacity: 0.5;
+}
+
+.calculating {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: bold;
+  visibility: hidden;
+}
+
+.calculating.visible {
+  visibility: visible;
 }
 
 .input-group {
@@ -141,6 +157,8 @@ button {
   color: #fff;
   font-size: 1rem;
   font-weight: bold;
+  transition: background-color 0.2s;
+  cursor: pointer;
 }
 
 button:hover {
