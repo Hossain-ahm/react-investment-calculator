@@ -4,7 +4,7 @@ A React app that shows how an investment grows over time. Enter a starting amoun
 
 Built as part of the ITonlinelearning React course, starting from the course's skeleton project and extended well beyond the core tasks.
 
-**Live demo:** _coming soon_
+**Live demo:** (https://react-investment-calculator-smoky.vercel.app/)
 
 ![Investment Calculator screenshot](./screenshots/desktop.png)
 
